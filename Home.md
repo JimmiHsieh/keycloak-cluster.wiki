@@ -39,14 +39,14 @@ export PROJECT_ID="$(gcloud config get-value project -q)"
 2. kubectl apply -f proxy/  
 [Documentation](https://cloud.google.com/sql/docs/mysql/connect-kubernetes-engine)
 
-# Using Google Manages SSL Certificate
+# Using Google Manages SSL Certificate(Optional)
+*** Here we have our domain host and need GCP to renew ssl certificate automatically.***  
+*** skip this step if you don't require SSL.***
 1.  Reserve a global static IP address.  
 2. gcloud compute addresses create example-auth-ip --global  
 3. gcloud compute addresses describe example-auth-ip --global  
-
-# Setup GCP managed certificate. (require 10 ~20 mins)
-1. kubectl apply -f certificate/auth-certificate.yaml  
-2. kubectl describe managedcertificate  
+4. kubectl apply -f certificate/auth-certificate.yaml  
+5. kubectl describe managedcertificate  
 [Documentation](https://cloud.google.com/kubernetes-engine/docs/how-to/managed-certs)
 
 # Deploy statefulset Keycloak
@@ -60,6 +60,7 @@ kubectl apply -f keycloak-headless.yaml
 kubectl apply -f keycloak-service.yaml  
 
 4. Expose service via Ingress. (require more than 10 mins)  
+***delete annotations from ingress.yaml if you don't need ssl.  ***  
  kubectl apply -f keycloak-ingress.yaml  
 
 5. Configure the DNS records for your domain to point to the IP address of the load balancer.  
