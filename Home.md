@@ -63,3 +63,6 @@ kubectl apply -f keycloak-service.yaml
  kubectl apply -f keycloak-ingress.yaml  
 
 5. Configure the DNS records for your domain to point to the IP address of the load balancer.  
+6. Cluster discovery successful.  
+10:39:01,203 INFO  [org.infinispan.CLUSTER] (thread-101,ejb,keycloak-0) ISPN100000: **Node keycloak-2 joined the cluster**  
+10:39:01,205 INFO  [org.infinispan.CLUSTER] (thread-101,ejb,keycloak-0) ISPN000094: Received new cluster view for channel ejb: [keycloak-0|14] (4) [**keycloak-0, keycloak-1, keycloak-3, keycloak-2**]  
